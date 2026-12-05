@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SilentSOS - Emergency Response System</title>
+  <!-- Modern Inter & Roboto Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+  
+  <!-- Header Bar -->
+  <header class="app-navbar">
+    <div class="brand">
+      <div class="app-avatar">SOS</div>
+      <div>
+        <h1 class="brand-title">SilentSOS</h1>
+        <p class="brand-subtitle">Emergency Telemetry & Voice Guard</p>
+      </div>
+    </div>
+    <div class="system-status-chip">
+      <span class="status-indicator"></span>
+      <span class="status-text">SYSTEM READY</span>
+    </div>
+  </header>
+
+  <!-- Emergency Contact Card -->
+  <div class="card contact-panel">
+    <div class="card-title-row">
+      <span class="card-heading">EMERGENCY DISPATCH RECIPIENT</span>
+      <span class="badge" id="contact-badge">No Number Saved</span>
+    </div>
+    <div class="form-row">
+      <div class="input-wrapper">
+        <span class="prefix">+91</span>
+        <input 
+          type="tel" 
+          id="contact-number" 
+          placeholder="Enter 10-digit mobile no." 
+          maxlength="10"
+        />
+      </div>
+      <button class="btn btn-save" onclick="saveContact()">Save</button>
+    </div>
+  </div>
+
+  <!-- Hardware Telemetry Dual Columns -->
+  <div class="grid-two-col">
+    <!-- Battery Status -->
+    <div class="card metric-panel">
+      <div class="metric-header">
+        <span class="metric-label">Device Battery</span>
+        <span class="metric-icon" id="battery-icon">🔋</span>
+      </div>
+      <div class="metric-value-row">
+        <span class="metric-number" id="battery-status">--%</span>
+        <span class="metric-state" id="battery-state">Checking...</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="battery-progress" style="width: 0%;"></div>
+      </div>
+      <p class="helper-text">Auto-triggers alert at &le; 3% without charger</p>
+    </div>
+
+    <!-- Voice Detection -->
+    <div class="card metric-panel">
+      <div class="metric-header">
+        <span class="metric-label">Voice Listener</span>
+        <span class="metric-icon">🎙️</span>
+      </div>
+      <div class="metric-value-row">
+        <span class="metric-number" id="voice-state-text">OFFLINE</span>
+      </div>
+      <div class="keyword-tags">
+        <span class="tag">"hello hello"</span>
+        <span class="tag">"no no"</span>
+        <span class="tag">"hi hi"</span>
+      </div>
+      <p class="helper-text" id="voice-hint">Click below to activate mic monitoring</p>
+    </div>
+  </div>
+
+  <!-- Real-time Tactical Map -->
+  <div class="card map-panel">
+    <div class="card-title-row">
+      <span class="card-heading">LIVE GPS LOCATION</span>
+      <span class="gps-status" id="gps-status">Locating Device...</span>
+    </div>
+    <div id="map"></div>
+    <div class="coordinates-bar">
+      <span>Lat / Long:</span>
+      <code id="coords-text">Searching coordinates...</code>
+    </div>
+  </div>
+
+  <!-- Action CTA Buttons -->
+  <div class="action-grid">
+    <button class="btn btn-primary" id="mic-btn" onclick="toggleVoiceGuard()">
+      <span class="btn-icon">🎙️</span>
+      <span id="mic-btn-label">Activate Voice Guard</span>
+    </button>
+    <button class="btn btn-danger" onclick="dispatchSOS('Manual Distress Button Pressed')">
+      <span class="btn-icon">🚨</span>
+      <span>Send Emergency SOS</span>
+    </button>
+  </div>
+
+  <!-- Terminal Event Log -->
+  <div class="card terminal-panel">
+    <div class="terminal-header">
+      <div class="terminal-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="terminal-title">debug_console.log</span>
+      <button class="btn-clear" onclick="clearLog()">Clear</button>
+    </div>
+    <div class="terminal-body" id="system-log">
+      <div>[System] SilentSOS client initialized.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Leaflet Map JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
